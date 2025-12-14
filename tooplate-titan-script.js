@@ -187,4 +187,9 @@ function initTimeline() {
 }
 
 // Initialize timeline when DOM is ready
-document.addEventListener('DOMContentLoaded', initTimeline);
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize all timelines on the page
+    if (document.querySelector('.timeline-container')) {
+        initTimeline();
+    }
+});

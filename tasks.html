@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Tâches - StudyMate+</title>
+    <link rel="stylesheet" href="tooplate-titan-style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        body {
+            padding-top: 100px;
+        }
+        .tasks-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .task-filters {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .task-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        .task-card.completed {
+            opacity: 0.7;
+        }
+        .task-card.completed .task-title {
+            text-decoration: line-through;
+        }
+        .task-category {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+        .category-etude { background: rgba(102, 126, 234, 0.2); color: #667eea; border: 1px solid #667eea; }
+        .category-tp { background: rgba(245, 87, 108, 0.2); color: #f5576c; border: 1px solid #f5576c; }
+        .category-examen { background: rgba(79, 172, 254, 0.2); color: #4facfe; border: 1px solid #4facfe; }
+        .category-rappel { background: rgba(67, 233, 123, 0.2); color: #43e97b; border: 1px solid #43e97b; }
+        .category-personnel { background: rgba(250, 112, 154, 0.2); color: #fa709a; border: 1px solid #fa709a; }
+        .priority-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .priority-haute { background: rgba(255, 107, 107, 0.2); color: #ff6b6b; }
+        .priority-moyenne { background: rgba(255, 206, 84, 0.2); color: #ffce54; }
+        .priority-basse { background: rgba(129, 236, 236, 0.2); color: #81ecec; }
+        .task-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .btn-task {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .btn-complete {
+            background: rgba(67, 233, 123, 0.2);
+            color: #43e97b;
+            border: 1px solid #43e97b;
+        }
+        .btn-complete:hover {
+            background: #43e97b;
+            color: white;
+        }
+        .btn-edit {
+            background: rgba(118, 169, 250, 0.2);
+            color: #76a9fa;
+            border: 1px solid #76a9fa;
+        }
+        .btn-edit:hover {
+            background: #76a9fa;
+            color: white;
+        }
+        .btn-delete {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            border: 1px solid #ff6b6b;
+        }
+        .btn-delete:hover {
+            background: #ff6b6b;
+            color: white;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        /* Onglets */
+        .tabs-container {
+            margin-bottom: 2rem;
+        }
+        .tabs-header {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .tab-btn:hover {
+            color: var(--accent-blue);
+            background: rgba(118, 169, 250, 0.1);
+        }
+        .tab-btn.active {
+            color: var(--accent-blue);
+            border-bottom-color: var(--accent-blue);
+            background: rgba(118, 169, 250, 0.1);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Statistiques améliorées */
+        .stats-container-enhanced {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stats-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        .stats-card-title {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .chart-container {
+            position: relative;
+            height: 250px;
+            margin-top: 1rem;
+        }
+        .chart-container-large {
+            height: 300px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .stat-mini-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .stat-mini-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin: 0.5rem 0;
+        }
+        .stat-mini-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        .progress-ring-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+        }
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        .progress-ring-circle {
+            fill: none;
+            stroke-width: 12;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+        .progress-ring-bg {
+            stroke: rgba(255, 255, 255, 0.1);
+        }
+        .progress-ring-progress {
+            stroke: var(--accent-blue);
+            stroke-linecap: round;
+        }
+        .progress-ring-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+        .progress-ring-percentage {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+        .progress-ring-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .category-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+        .stat-item-enhanced {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .stat-item-enhanced:hover {
+            transform: translateY(-5px);
+            background: rgba(118, 169, 250, 0.1);
+            border-color: var(--accent-blue);
+        }
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin: 0.5rem 0;
+        }
+        .stat-label-enhanced {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .stat-progress-ring {
+            width: 100px;
+            height: 100px;
+            margin: 1rem auto;
+        }
+        /* Modal de suppression */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 0;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-header h3 {
+            color: var(--text-primary);
+            margin: 0;
+            font-size: 1.3rem;
+        }
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .modal-close:hover {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+        }
+        .modal-body {
+            padding: 1.5rem;
+        }
+        .modal-body p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        .task-preview {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent-blue);
+        }
+        .task-preview h4 {
+            color: var(--text-primary);
+            margin: 0 0 0.5rem 0;
+        }
+        .warning-text {
+            color: #ff6b6b;
+            font-weight: 600;
+            text-align: center;
+        }
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+        .btn-cancel, .btn-confirm-delete {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-cancel {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--text-primary);
+        }
+        .btn-confirm-delete {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            border: 1px solid #ff6b6b;
+        }
+        .btn-confirm-delete:hover {
+            background: #ff6b6b;
+            color: white;
+            transform: scale(1.05);
+        }
+        /* Styles pour Chart.js avec thème sombre */
+        canvas {
+            max-height: 100%;
+        }
+    </style>
+    <script>
+        // Configuration globale de Chart.js pour le thème sombre
+        if (typeof Chart !== 'undefined') {
+            Chart.defaults.color = 'rgba(255, 255, 255, 0.8)';
+            Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.1)';
+            Chart.defaults.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+        }
+    </script>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">📚</div>
+                <div class="logo-text">StudyMate+</div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="register.html" id="navRegister">Inscription</a></li>
+                <li><a href="login.html" id="navLogin">Connexion</a></li>
+                <li><a href="tasks.html" id="navTasks" style="display: none;">Tâches</a></li>
+                <li><a href="profile.html" id="navProfile" style="display: none;">Profil</a></li>
+                <li><a href="#" id="navLogout" style="display: none;" onclick="logout()">Déconnexion</a></li>
+            </ul>
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="register.html" id="mobileNavRegister">Inscription</a></li>
+                <li><a href="login.html" id="mobileNavLogin">Connexion</a></li>
+                <li><a href="tasks.html" id="mobileNavTasks" style="display: none;">Tâches</a></li>
+                <li><a href="profile.html" id="mobileNavProfile" style="display: none;">Profil</a></li>
+                <li><a href="#" id="mobileNavLogout" style="display: none;" onclick="logout()">Déconnexion</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="tasks-container">
+        <h1 style="color: var(--text-primary); margin-bottom: 2rem;">📊 Tableau de Bord des Tâches</h1>
+        
+        <!-- Statistiques améliorées avec graphiques -->
+        <div class="stats-container-enhanced">
+            <!-- Carte 1: Vue d'ensemble -->
+            <div class="stats-card">
+                <div class="stats-card-title">
+                    <span>📈 Vue d'Ensemble</span>
+                </div>
+                <div id="overviewStats" class="stats-grid"></div>
+            </div>
+            
+            <!-- Carte 2: Répartition par Catégorie (Donut Chart) -->
+            <div class="stats-card">
+                <div class="stats-card-title">
+                    <span>🎯 Répartition par Catégorie</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+                <div id="categoryLegend" class="category-legend"></div>
+            </div>
+            
+            <!-- Carte 3: Évolution sur 7 jours (Line Chart) -->
+            <div class="stats-card" style="grid-column: 1 / -1;">
+                <div class="stats-card-title">
+                    <span>📅 Évolution des Tâches (7 jours)</span>
+                </div>
+                <div class="chart-container chart-container-large">
+                    <canvas id="evolutionChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Carte 4: Répartition par Priorité -->
+            <div class="stats-card">
+                <div class="stats-card-title">
+                    <span>⚡ Répartition par Priorité</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="priorityChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Carte 5: Taux de Complétion (Progress Ring) -->
+            <div class="stats-card">
+                <div class="stats-card-title">
+                    <span>✅ Taux de Complétion</span>
+                </div>
+                <div class="progress-ring-container">
+                    <svg class="progress-ring" width="150" height="150">
+                        <circle class="progress-ring-circle progress-ring-bg" cx="75" cy="75" r="65"></circle>
+                        <circle id="progressRing" class="progress-ring-circle progress-ring-progress" cx="75" cy="75" r="65"></circle>
+                    </svg>
+                    <div class="progress-ring-text">
+                        <div id="completionPercentage" class="progress-ring-percentage">0%</div>
+                        <div class="progress-ring-label">Complété</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">
+                        <span id="completedCount">0</span> / <span id="totalCount">0</span> tâches
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Onglets pour séparer création et visualisation -->
+        <div class="tabs-container">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="create" onclick="switchTab('create')">
+                    <span>➕</span> Créer une tâche
+                </button>
+                <button class="tab-btn" data-tab="view" onclick="switchTab('view')">
+                    <span>📋</span> Voir toutes les tâches
+                </button>
+            </div>
+            
+            <!-- Onglet Création -->
+            <div id="createTab" class="tab-content active">
+                <div class="task-filters">
+                    <h3 style="color: var(--text-primary); margin-bottom: 1.5rem;" id="formTitle">Ajouter une nouvelle tâche</h3>
+                    <form id="taskForm">
+                <input type="hidden" id="taskId">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label style="color: var(--text-secondary); margin-bottom: 0.5rem; display: block;">Titre *</label>
+                        <input type="text" id="taskTitle" class="form-input" placeholder="Titre de la tâche" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label style="color: var(--text-secondary); margin-bottom: 0.5rem; display: block;">Catégorie *</label>
+                        <select id="taskCategory" class="form-input" required>
+                            <option value="">Sélectionner...</option>
+                            <option value="etude">Étude</option>
+                            <option value="tp">TP / Projet</option>
+                            <option value="examen">Examen</option>
+                            <option value="rappel">Rappel</option>
+                            <option value="personnel">Personnel</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label style="color: var(--text-secondary); margin-bottom: 0.5rem; display: block;">Priorité *</label>
+                        <select id="taskPriority" class="form-input" required>
+                            <option value="">Sélectionner...</option>
+                            <option value="haute">Haute</option>
+                            <option value="moyenne">Moyenne</option>
+                            <option value="basse">Basse</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label style="color: var(--text-secondary); margin-bottom: 0.5rem; display: block;">Date limite</label>
+                        <input type="date" id="taskDeadline" class="form-input">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label style="color: var(--text-secondary); margin-bottom: 0.5rem; display: block;">Description</label>
+                    <textarea id="taskDescription" class="form-textarea" rows="3" placeholder="Description de la tâche..."></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="submit-btn">Enregistrer</button>
+                    <button type="button" class="cta-secondary" id="cancelBtn" style="display: none;" onclick="cancelEdit()">Annuler</button>
+                </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Onglet Visualisation -->
+            <div id="viewTab" class="tab-content">
+                <!-- Filtres et recherche -->
+                <div class="task-filters">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label style="color: var(--text-secondary); margin-bottom: 0.5rem; display: block;">Rechercher</label>
+                    <input type="text" id="searchInput" class="form-input" placeholder="Rechercher une tâche...">
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label style="color: var(--text-secondary); margin-bottom: 0.5rem; display: block;">Filtrer par catégorie</label>
+                    <select id="filterCategory" class="form-input">
+                        <option value="">Toutes</option>
+                        <option value="etude">Étude</option>
+                        <option value="tp">TP / Projet</option>
+                        <option value="examen">Examen</option>
+                        <option value="rappel">Rappel</option>
+                        <option value="personnel">Personnel</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label style="color: var(--text-secondary); margin-bottom: 0.5rem; display: block;">Filtrer par état</label>
+                    <select id="filterStatus" class="form-input">
+                        <option value="">Toutes</option>
+                        <option value="en-cours">En cours</option>
+                        <option value="terminee">Terminée</option>
+                    </select>
+                </div>
+                </div>
+                </div>
+
+                <!-- Liste des tâches -->
+                <div id="tasksList"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de confirmation de suppression -->
+    <div id="deleteModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🗑️ Supprimer la tâche</h3>
+                <button class="modal-close" onclick="closeDeleteModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <p>Êtes-vous sûr de vouloir supprimer cette tâche ?</p>
+                <div class="task-preview" id="taskPreview"></div>
+                <p class="warning-text">Cette action est irréversible.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeDeleteModal()">Annuler</button>
+                <button class="btn-confirm-delete" onclick="confirmDelete()">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="tooplate-titan-script.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/notifications.js"></script>
+    <script>
+        // Configuration globale de Chart.js pour le thème sombre (après chargement)
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof Chart !== 'undefined') {
+                Chart.defaults.color = 'rgba(255, 255, 255, 0.8)';
+                Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.1)';
+                Chart.defaults.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+            }
+        });
+    </script>
+    <script src="js/tasks.js"></script>
+    <script>
+        // Gestion des onglets
+        function switchTab(tabName) {
+            // Masquer tous les onglets
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Afficher l'onglet sélectionné
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+        }
+        
+        // Variables pour le modal de suppression
+        let taskToDelete = null;
+        
+        // Fonction pour ouvrir le modal de suppression
+        function openDeleteModal(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (!task) return;
+            
+            taskToDelete = taskId;
+            const modal = document.getElementById('deleteModal');
+            const preview = document.getElementById('taskPreview');
+            
+            const categoryNames = {
+                'etude': 'Étude',
+                'tp': 'TP / Projet',
+                'examen': 'Examen',
+                'rappel': 'Rappel',
+                'personnel': 'Personnel'
+            };
+            
+            preview.innerHTML = `
+                <h4>${task.title}</h4>
+                <p style="color: var(--text-secondary); margin: 0.5rem 0;">
+                    <strong>Catégorie:</strong> ${categoryNames[task.category] || task.category}<br>
+                    <strong>Priorité:</strong> ${task.priority}<br>
+                    ${task.deadline ? `<strong>Date limite:</strong> ${new Date(task.deadline).toLocaleDateString('fr-FR')}` : ''}
+                </p>
+            `;
+            
+            modal.classList.add('active');
+        }
+        
+        // Fonction pour fermer le modal
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('active');
+            taskToDelete = null;
+        }
+        
+        // Fonction pour confirmer la suppression
+        function confirmDelete() {
+            if (taskToDelete) {
+                const task = tasks.find(t => t.id === taskToDelete);
+                tasks = tasks.filter(t => t.id !== taskToDelete);
+                saveTasks();
+                loadTasks();
+                closeDeleteModal();
+                showSuccess(`Tâche "${task.title}" supprimée avec succès !`);
+            }
+        }
+        
+        // Fermer le modal en cliquant sur l'overlay
+        document.getElementById('deleteModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeDeleteModal();
+            }
+        });
+        
+        // Fermer avec Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeDeleteModal();
+            }
+        });
+    </script>
+</body>
+</html>
+

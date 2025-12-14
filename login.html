@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - StudyMate+</title>
+    <link rel="stylesheet" href="tooplate-titan-style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #0a0a0f 0%, #151520 25%, #1a1a2e 50%, #16213e 75%, #0f3460 100%);
+        }
+        .login-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        .error-message {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">📚</div>
+                <div class="logo-text">StudyMate+</div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="register.html" id="navRegister">Inscription</a></li>
+                <li><a href="login.html" id="navLogin">Connexion</a></li>
+                <li><a href="tasks.html" id="navTasks" style="display: none;">Tâches</a></li>
+                <li><a href="profile.html" id="navProfile" style="display: none;">Profil</a></li>
+                <li><a href="#" id="navLogout" style="display: none;" onclick="logout()">Déconnexion</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="login-container">
+        <div class="login-card">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--text-primary);">Connexion</h2>
+            
+            <form id="loginForm">
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="color: var(--text-secondary); margin-bottom: 0.5rem; display: block;">Email</label>
+                    <input type="email" id="email" class="form-input" placeholder="votre@email.com" required>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="color: var(--text-secondary); margin-bottom: 0.5rem; display: block;">Mot de passe</label>
+                    <input type="password" id="password" class="form-input" placeholder="Votre mot de passe" required>
+                </div>
+                
+                <div class="error-message" id="errorMessage">Email ou mot de passe incorrect</div>
+                
+                <button type="submit" class="submit-btn" style="width: 100%; margin-top: 1rem;">Se connecter</button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 2rem; color: var(--text-secondary);">
+                Pas encore de compte ? <a href="register.html" style="color: var(--accent-blue); text-decoration: none;">S'inscrire</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="tooplate-titan-script.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/notifications.js"></script>
+    <script>
+        // Rediriger si déjà connecté
+        if (isLoggedIn()) {
+            window.location.href = 'index.html';
+        }
+        
+        // Créer un utilisateur de test si aucun utilisateur n'existe
+        function createTestUser() {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            // Vérifier si l'utilisateur de test existe déjà
+            const testUserExists = users.find(u => u.email === 'test@studymate.com');
+            
+            if (!testUserExists) {
+                const testUser = {
+                    id: Date.now().toString(),
+                    name: 'Utilisateur Test',
+                    email: 'test@studymate.com',
+                    password: 'test123',
+                    tasks: [],
+                    points: 0,
+                    badges: [],
+                    createdAt: new Date().toISOString()
+                };
+                
+                users.push(testUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Afficher un message de succès
+                alert('✅ Utilisateur de test créé !\n\nEmail: test@studymate.com\nMot de passe: test123');
+                
+                // Remplir automatiquement les champs
+                document.getElementById('email').value = 'test@studymate.com';
+                document.getElementById('password').value = 'test123';
+            } else {
+                alert('ℹ️ Utilisateur de test existe déjà !\n\nEmail: test@studymate.com\nMot de passe: test123');
+                document.getElementById('email').value = 'test@studymate.com';
+                document.getElementById('password').value = 'test123';
+            }
+        }
+        
+        // Afficher les informations de débogage
+        function showDebugInfo() {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            let info = '📊 Informations de débogage:\n\n';
+            info += `Utilisateurs enregistrés: ${users.length}\n\n`;
+            
+            if (users.length > 0) {
+                info += 'Liste des utilisateurs:\n';
+                users.forEach((user, index) => {
+                    info += `${index + 1}. ${user.name} (${user.email})\n`;
+                });
+            } else {
+                info += 'Aucun utilisateur enregistré.\n';
+                info += 'Cliquez sur "Créer utilisateur de test" pour en créer un.';
+            }
+            
+            if (currentUser) {
+                info += `\n\n✅ Utilisateur actuellement connecté:\n${currentUser.name} (${currentUser.email})`;
+            } else {
+                info += '\n\n❌ Aucun utilisateur connecté.';
+            }
+            
+            alert(info);
+        }
+        
+        // Ajouter un bouton de test dans la page
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginCard = document.querySelector('.login-card');
+            const testButtons = document.createElement('div');
+            testButtons.style.cssText = 'margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center;';
+            testButtons.innerHTML = `
+                <p style="color: var(--text-tertiary); font-size: 0.85rem; margin-bottom: 1rem;">🔧 Outils de test</p>
+                <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+                    <button onclick="createTestUser()" style="padding: 0.5rem 1rem; background: rgba(67, 233, 123, 0.2); border: 1px solid #43e97b; border-radius: 10px; color: #43e97b; cursor: pointer; font-size: 0.85rem;">Créer utilisateur test</button>
+                    <button onclick="showDebugInfo()" style="padding: 0.5rem 1rem; background: rgba(118, 169, 250, 0.2); border: 1px solid #76a9fa; border-radius: 10px; color: #76a9fa; cursor: pointer; font-size: 0.85rem;">Info débogage</button>
+                </div>
+            `;
+            loginCard.appendChild(testButtons);
+        });
+        
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            
+            // Désactiver le bouton et afficher un indicateur de chargement
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Connexion en cours...';
+            
+            document.getElementById('errorMessage').style.display = 'none';
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            
+            // Simuler un petit délai pour l'effet
+            setTimeout(() => {
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                const user = users.find(u => u.email === email && u.password === password);
+                
+            if (user) {
+                // Connexion réussie
+                const currentUser = {
+                    id: user.id,
+                    name: user.name,
+                    email: user.email
+                };
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // Afficher un message de succès
+                submitBtn.textContent = '✅ Connexion réussie !';
+                submitBtn.style.background = 'linear-gradient(135deg, #43e97b, #38f9d7)';
+                
+                // Notification de succès
+                if (typeof showSuccess === 'function') {
+                    showSuccess(`Bienvenue ${user.name} ! 🎉`, 2000);
+                }
+                
+                // Rediriger vers l'accueil après un court délai
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 500);
+            } else {
+                // Erreur de connexion
+                document.getElementById('errorMessage').style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+                submitBtn.style.background = '';
+                
+                // Notification d'erreur
+                if (typeof showError === 'function') {
+                    showError('Email ou mot de passe incorrect');
+                }
+                
+                // Animation d'erreur
+                const form = document.getElementById('loginForm');
+                form.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    form.style.animation = '';
+                }, 500);
+            }
+            }, 300);
+        });
+        
+        // Animation shake pour les erreurs
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-10px); }
+                75% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
+

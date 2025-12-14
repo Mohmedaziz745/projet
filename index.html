@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Titan Folio - Creative Developer</title>
+    <title>StudyMate+ - Organisation Étudiante</title>
     <link rel="stylesheet" href="tooplate-titan-style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 <!--
 
 Tooplate 2147 Titan Folio
@@ -18,17 +19,39 @@ Free HTML CSS Template
 <body>
     <nav id="navbar">
         <div class="nav-container">
-            <a href="#home" class="logo">
-                <div class="logo-icon">⚡</div>
-                <div class="logo-text">Titan Folio</div>
+            <a href="index.html" class="logo">
+                <div class="logo-icon">📚</div>
+                <div class="logo-text">StudyMate+</div>
             </a>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#timeline">Journey</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#contact">Contact</a></li>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" id="navHome">Accueil</a></li>
+                <li><a href="register.html" id="navRegister">Inscription</a></li>
+                <li><a href="login.html" id="navLogin">Connexion</a></li>
+                <li><a href="tasks.html" id="navTasks" style="display: none;">Tâches</a></li>
+                <li><a href="profile.html" id="navProfile" style="display: none;">Profil</a></li>
+                <li><a href="#" id="navLogout" style="display: none;" onclick="logout()">Déconnexion</a></li>
+                <li class="language-selector">
+                    <div class="language-dropdown">
+                        <button class="language-btn" id="languageBtn" onclick="toggleLanguageMenu()">
+                            <span id="currentLang">FR</span>
+                            <span>▼</span>
+                        </button>
+                        <div class="language-menu" id="languageMenu">
+                            <div class="language-option active" onclick="setLanguage('fr')" data-lang="fr">
+                                <span>🇫🇷</span>
+                                <span>Français</span>
+                            </div>
+                            <div class="language-option" onclick="setLanguage('en')" data-lang="en">
+                                <span>🇬🇧</span>
+                                <span>English</span>
+                            </div>
+                            <div class="language-option" onclick="setLanguage('ar')" data-lang="ar">
+                                <span>🇸🇦</span>
+                                <span>العربية</span>
+                            </div>
+                        </div>
+                    </div>
+                </li>
             </ul>
             <div class="mobile-menu-btn" id="mobileMenuBtn">
                 <span></span>
@@ -38,12 +61,34 @@ Free HTML CSS Template
         </div>
         <div class="mobile-nav" id="mobileNav">
             <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#timeline">Journey</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="index.html" id="mobileNavHome">Accueil</a></li>
+                <li><a href="register.html" id="mobileNavRegister">Inscription</a></li>
+                <li><a href="login.html" id="mobileNavLogin">Connexion</a></li>
+                <li><a href="tasks.html" id="mobileNavTasks" style="display: none;">Tâches</a></li>
+                <li><a href="profile.html" id="mobileNavProfile" style="display: none;">Profil</a></li>
+                <li><a href="#" id="mobileNavLogout" style="display: none;" onclick="logout()">Déconnexion</a></li>
+                <li style="padding: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                    <div class="language-dropdown" style="width: 100%;">
+                        <button class="language-btn" style="width: 100%; justify-content: center;" onclick="toggleLanguageMenu()">
+                            <span id="mobileCurrentLang">FR</span>
+                            <span>▼</span>
+                        </button>
+                        <div class="language-menu" id="mobileLanguageMenu" style="position: relative; display: none; margin-top: 0.5rem;">
+                            <div class="language-option active" onclick="setLanguage('fr')" data-lang="fr">
+                                <span>🇫🇷</span>
+                                <span>Français</span>
+                            </div>
+                            <div class="language-option" onclick="setLanguage('en')" data-lang="en">
+                                <span>🇬🇧</span>
+                                <span>English</span>
+                            </div>
+                            <div class="language-option" onclick="setLanguage('ar')" data-lang="ar">
+                                <span>🇸🇦</span>
+                                <span>العربية</span>
+                            </div>
+                        </div>
+                    </div>
+                </li>
             </ul>
         </div>
     </nav>
@@ -69,26 +114,50 @@ Free HTML CSS Template
             </div>
         </div>
         <div class="hero-content">
-            <h1>Titan Folio</h1>
-            <p class="subtitle">Creative Developer & Designer</p>
-            <p>Crafting digital experiences with passion and precision</p>
-            <div class="cta-buttons">
-                <a href="#portfolio" class="cta-primary">View My Work</a>
-                <a href="#contact" class="cta-secondary">Let's Talk</a>
+            <div class="hero-badge">
+                <span>📚 Nouvelle Génération d'Organisation</span>
+            </div>
+            <h1 class="hero-title-animated">
+                <span class="title-gradient">StudyMate+</span>
+            </h1>
+            <p class="subtitle hero-subtitle-enhanced">Votre Assistant d'Organisation Étudiante</p>
+            <p id="heroMessage" class="hero-description">Organisez vos études, gérez vos projets et excellez dans vos examens</p>
+            <div class="cta-buttons" id="heroButtons">
+                <a href="register.html" class="cta-primary cta-enhanced" id="btnRegister">
+                    <span>🚀 Créer un compte</span>
+                </a>
+                <a href="login.html" class="cta-secondary cta-enhanced" id="btnLogin">
+                    <span>✨ Se connecter</span>
+                </a>
             </div>
             
-            <div class="stats-section">
-                <div class="stat-card">
-                    <span class="stat-number">100+</span>
-                    <span class="stat-label">Projects</span>
+            <div class="hero-features">
+                <div class="hero-feature-item">
+                    <span class="feature-icon">✅</span>
+                    <span class="feature-text">Gratuit</span>
                 </div>
-                <div class="stat-card">
-                    <span class="stat-number">5+</span>
-                    <span class="stat-label">Years</span>
+                <div class="hero-feature-item">
+                    <span class="feature-icon">⚡</span>
+                    <span class="feature-text">Rapide</span>
                 </div>
-                <div class="stat-card">
-                    <span class="stat-number">50+</span>
-                    <span class="stat-label">Clients</span>
+                <div class="hero-feature-item">
+                    <span class="feature-icon">🎯</span>
+                    <span class="feature-text">Efficace</span>
+                </div>
+            </div>
+            
+            <div class="stats-section" id="userStats" style="display: none;">
+                <div class="stat-card stat-card-enhanced">
+                    <span class="stat-number" id="statTasks">0</span>
+                    <span class="stat-label">Tâches</span>
+                </div>
+                <div class="stat-card stat-card-enhanced">
+                    <span class="stat-number" id="statCompleted">0</span>
+                    <span class="stat-label">Terminées</span>
+                </div>
+                <div class="stat-card stat-card-enhanced">
+                    <span class="stat-number" id="statPoints">0</span>
+                    <span class="stat-label">Points</span>
                 </div>
             </div>
         </div>
@@ -97,29 +166,29 @@ Free HTML CSS Template
     <section id="about" class="fade-in">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">About Me</h2>
-                <p class="section-subtitle">Passionate about creating digital experiences that make a difference</p>
+                <h2 class="section-title">À Propos de StudyMate+</h2>
+                <p class="section-subtitle">L'application qui transforme votre organisation académique</p>
             </div>
 
             <div class="about-content">
                 <div class="about-intro">
                     <div class="about-image"></div>
                     <div class="about-text">
-                        <h3>My Journey</h3>
-                        <p>I'm a passionate creative developer with over 5 years of experience in crafting beautiful, functional websites and applications. My expertise spans across modern web technologies, user experience design, and creative problem-solving.</p>
-                        <p>I believe in the power of clean code, intuitive design, and seamless user experiences. When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or capturing moments through photography. Get organized and stay on track with <a href="https://timermo.com" rel="nofollow" target="_blank">TimerMo</a> today. All photos sourced from <a href="https://unsplash.com" rel="nofollow" target="_blank">Unsplash</a>. Browse thousands of stunning vector stickers at <a href="https://www.vectorsticker.com" rel="nofollow" target="_blank">VectorSticker</a> to enhance your designs.</p>
+                        <h3>Votre Compagnon d'Études</h3>
+                        <p>StudyMate+ est une application web interactive conçue spécialement pour les étudiants universitaires. Elle vous permet de gérer efficacement vos tâches d'étude, vos projets, vos examens et vos rappels à travers une interface moderne et intuitive.</p>
+                        <p>Que vous soyez en Licence ou en Master, StudyMate+ s'adapte à vos besoins. Organisez votre travail académique, suivez votre progression, gagnez des points et des badges en accomplissant vos tâches. Transformez votre organisation en une expérience motivante et gamifiée !</p>
                     </div>
                 </div>
                 
                 <div class="about-cards">
                     <div class="about-card">
                         <h4>🎯 Mission</h4>
-                        <p>To create digital experiences that inspire, engage, and solve real-world problems through innovative design and development.</p>
+                        <p>Aider chaque étudiant à mieux organiser son travail académique en offrant un espace personnel interactif et motivant.</p>
                     </div>
                     
                     <div class="about-card">
                         <h4>💡 Vision</h4>
-                        <p>A world where technology seamlessly integrates with human needs, creating more meaningful digital interactions.</p>
+                        <p>Rendre l'organisation étudiante simple, efficace et amusante grâce à la gamification et à une interface moderne.</p>
                     </div>
                 </div>
             </div>
@@ -129,8 +198,8 @@ Free HTML CSS Template
     <section id="skills" class="fade-in">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">Skills & Expertise</h2>
-                <p class="section-subtitle">Combining technical excellence with creative vision</p>
+                <h2 class="section-title">Fonctionnalités Principales</h2>
+                <p class="section-subtitle">Tout ce dont vous avez besoin pour exceller dans vos études</p>
             </div>
 
             <div class="skills-container">
@@ -138,63 +207,63 @@ Free HTML CSS Template
                     <div class="skills-visual">
                         <div class="skills-circle">
                             <div class="skill-node">
-                                <div class="skill-icon">🎨</div>
-                                <div class="skill-name">UI/UX</div>
+                                <div class="skill-icon">📝</div>
+                                <div class="skill-name">Tâches</div>
                             </div>
                             <div class="skill-node">
-                                <div class="skill-icon">⚛️</div>
-                                <div class="skill-name">React</div>
+                                <div class="skill-icon">📅</div>
+                                <div class="skill-name">Planning</div>
                             </div>
                             <div class="skill-node">
-                                <div class="skill-icon">📱</div>
-                                <div class="skill-name">Mobile</div>
+                                <div class="skill-icon">📊</div>
+                                <div class="skill-name">Stats</div>
                             </div>
                             <div class="skill-node">
-                                <div class="skill-icon">⚙️</div>
-                                <div class="skill-name">Backend</div>
+                                <div class="skill-icon">🏆</div>
+                                <div class="skill-name">Badges</div>
                             </div>
                             <div class="skill-node">
-                                <div class="skill-icon">🚀</div>
-                                <div class="skill-name">DevOps</div>
+                                <div class="skill-icon">🎯</div>
+                                <div class="skill-name">Objectifs</div>
                             </div>
                             <div class="skill-node">
-                                <div class="skill-icon">💡</div>
-                                <div class="skill-name">Innovation</div>
+                                <div class="skill-icon">🌙</div>
+                                <div class="skill-name">Mode Sombre</div>
                             </div>
-                            <div class="skills-center">⚡</div>
+                            <div class="skills-center">📚</div>
                         </div>
                     </div>
                     
                     <div class="skills-list">
                         <div class="skill-item">
-                            <h4>Frontend Excellence</h4>
-                            <p>Modern JavaScript frameworks, responsive design, and pixel-perfect implementations</p>
+                            <h4>Gestion Complète des Tâches</h4>
+                            <p>Créez et organisez vos tâches par catégorie (Étude, TP/Projet, Examen, Rappel, Personnel) avec priorités et dates limites</p>
                             <div class="skill-progress">
-                                <div class="skill-progress-bar" style="width: 95%"></div>
+                                <div class="skill-progress-bar" style="width: 100%"></div>
                             </div>
                         </div>
                         
                         <div class="skill-item">
-                            <h4>Creative Design</h4>
-                            <p>User-centered design thinking with a focus on accessibility and visual appeal</p>
+                            <h4>Système de Gamification</h4>
+                            <p>Gagnez des points en complétant vos tâches et débloquez des badges pour rester motivé</p>
                             <div class="skill-progress">
-                                <div class="skill-progress-bar" style="width: 90%"></div>
+                                <div class="skill-progress-bar" style="width: 100%"></div>
                             </div>
                         </div>
                         
                         <div class="skill-item">
-                            <h4>Full-Stack Development</h4>
-                            <p>End-to-end application development from database to deployment</p>
+                            <h4>Statistiques Détaillées</h4>
+                            <p>Suivez votre progression avec des statistiques complètes : tâches terminées, en retard, barre de progression</p>
                             <div class="skill-progress">
-                                <div class="skill-progress-bar" style="width: 85%"></div>
+                                <div class="skill-progress-bar" style="width: 100%"></div>
                             </div>
                         </div>
                         
                         <div class="skill-item">
-                            <h4>Performance & Optimization</h4>
-                            <p>Lightning-fast load times and seamless user experiences across all devices</p>
+                            <h4>Interface Moderne & Responsive</h4>
+                            <p>Design élégant qui s'adapte à tous les appareils (mobile, tablette, PC) avec mode sombre</p>
                             <div class="skill-progress">
-                                <div class="skill-progress-bar" style="width: 92%"></div>
+                                <div class="skill-progress-bar" style="width: 100%"></div>
                             </div>
                         </div>
                     </div>
@@ -203,164 +272,173 @@ Free HTML CSS Template
         </div>
     </section>
 
-    <section id="timeline" class="fade-in">
+    <section id="features" class="fade-in">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">My Journey</h2>
-                <p class="section-subtitle">From curious beginner to seasoned developer - here's how I got here</p>
+                <h2 class="section-title">Types de Tâches</h2>
+                <p class="section-subtitle">Organisez tous les aspects de votre vie étudiante</p>
             </div>
 
-            <div class="timeline-controls">
-                <button class="timeline-filter active" data-filter="all">All</button>
-                <button class="timeline-filter" data-filter="education">Education</button>
-                <button class="timeline-filter" data-filter="work">Work</button>
-                <button class="timeline-filter" data-filter="project">Projects</button>
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <div class="portfolio-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 4rem;">📖</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Étude</h3>
+                        <p class="portfolio-description">Organisez vos sessions de révision, vos lectures et vos travaux de recherche avec des priorités et des dates limites.</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">Révision</span>
+                            <span class="tag">Lecture</span>
+                            <span class="tag">Recherche</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-card">
+                    <div class="portfolio-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; font-size: 4rem;">💻</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">TP / Projet</h3>
+                        <p class="portfolio-description">Gérez vos travaux pratiques et projets de groupe avec suivi de progression et rappels automatiques.</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">TP</span>
+                            <span class="tag">Projet</span>
+                            <span class="tag">Groupe</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-card">
+                    <div class="portfolio-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); display: flex; align-items: center; justify-content: center; font-size: 4rem;">📝</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Examen</h3>
+                        <p class="portfolio-description">Planifiez vos examens avec dates, matières et stratégies de révision pour maximiser vos résultats.</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">Examen</span>
+                            <span class="tag">Contrôle</span>
+                            <span class="tag">Partiel</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-card">
+                    <div class="portfolio-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); display: flex; align-items: center; justify-content: center; font-size: 4rem;">🔔</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Rappel</h3>
+                        <p class="portfolio-description">Ne manquez jamais un événement important avec des rappels personnalisés pour vos deadlines.</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">Rappel</span>
+                            <span class="tag">Deadline</span>
+                            <span class="tag">Événement</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-card">
+                    <div class="portfolio-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); display: flex; align-items: center; justify-content: center; font-size: 4rem;">👤</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Personnel</h3>
+                        <p class="portfolio-description">Gérez aussi vos tâches personnelles pour un équilibre parfait entre études et vie personnelle.</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">Personnel</span>
+                            <span class="tag">Vie</span>
+                            <span class="tag">Équilibre</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gamification" class="fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Système de Gamification</h2>
+                <p class="section-subtitle">Restez motivé en gagnant des points et en débloquant des badges</p>
             </div>
 
             <div class="timeline-container">
                 <div class="timeline-line"></div>
                 <div class="timeline-progress"></div>
 
-                <div class="timeline-item" data-category="education">
-                    <div class="timeline-node">🎓</div>
-                    <div class="timeline-content">
-                        <div class="timeline-year">2018 - 2022</div>
-                        <h3 class="timeline-title">Computer Science Degree</h3>
-                        <div class="timeline-company">Stanford University</div>
-                        <p class="timeline-description">
-                            Graduated Magna Cum Laude with a focus on Human-Computer Interaction and Software Engineering. 
-                            Developed strong foundations in algorithms, data structures, and user-centered design principles.
-                        </p>
-                        <div class="timeline-skills">
-                            <span class="timeline-skill">Java</span>
-                            <span class="timeline-skill">Python</span>
-                            <span class="timeline-skill">Data Structures</span>
-                            <span class="timeline-skill">UI/UX Design</span>
-                        </div>
-                        <div class="timeline-achievements">
-                            <div class="timeline-achievement">Dean's List for 6 semesters</div>
-                            <div class="timeline-achievement">Led university hackathon team to 1st place</div>
-                            <div class="timeline-achievement">Published research on accessibility in web design</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item" data-category="work">
-                    <div class="timeline-node">💼</div>
-                    <div class="timeline-content">
-                        <div class="timeline-year">2022 - 2023</div>
-                        <h3 class="timeline-title">Junior Frontend Developer</h3>
-                        <div class="timeline-company">TechStart Inc.</div>
-                        <p class="timeline-description">
-                            Started my professional journey building responsive web applications for startup clients. 
-                            Learned to work in fast-paced environments and collaborate effectively with cross-functional teams.
-                        </p>
-                        <div class="timeline-skills">
-                            <span class="timeline-skill">React</span>
-                            <span class="timeline-skill">JavaScript</span>
-                            <span class="timeline-skill">CSS3</span>
-                            <span class="timeline-skill">Git</span>
-                        </div>
-                        <div class="timeline-achievements">
-                            <div class="timeline-achievement">Reduced page load times by 40%</div>
-                            <div class="timeline-achievement">Built 15+ responsive landing pages</div>
-                            <div class="timeline-achievement">Mentored 2 junior interns</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item" data-category="project">
-                    <div class="timeline-node">🚀</div>
-                    <div class="timeline-content">
-                        <div class="timeline-year">2023</div>
-                        <h3 class="timeline-title">EcoTrack Mobile App</h3>
-                        <div class="timeline-company">Personal Project</div>
-                        <p class="timeline-description">
-                            Developed a React Native app for tracking personal carbon footprint with gamification elements. 
-                            The app gained 10K+ downloads and positive reviews for its intuitive design.
-                        </p>
-                        <div class="timeline-skills">
-                            <span class="timeline-skill">React Native</span>
-                            <span class="timeline-skill">Firebase</span>
-                            <span class="timeline-skill">Redux</span>
-                            <span class="timeline-skill">Chart.js</span>
-                        </div>
-                        <div class="timeline-achievements">
-                            <div class="timeline-achievement">10,000+ active users</div>
-                            <div class="timeline-achievement">4.8/5 star rating on app stores</div>
-                            <div class="timeline-achievement">Featured in "Top Green Apps" article</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item" data-category="work">
+                <div class="timeline-item">
                     <div class="timeline-node">⭐</div>
                     <div class="timeline-content">
-                        <div class="timeline-year">2023 - 2024</div>
-                        <h3 class="timeline-title">Senior Frontend Developer</h3>
-                        <div class="timeline-company">InnovateLab</div>
+                        <div class="timeline-year">Système de Points</div>
+                        <h3 class="timeline-title">Gagnez des Points</h3>
+                        <div class="timeline-company">+10 points par tâche terminée</div>
                         <p class="timeline-description">
-                            Promoted to lead frontend development for enterprise SaaS products. Architected scalable 
-                            component libraries and implemented advanced performance optimization techniques.
+                            Chaque fois que vous terminez une tâche, vous gagnez 10 points. Accumulez des points et suivez votre progression vers l'excellence académique. Plus vous complétez de tâches, plus votre score augmente !
                         </p>
                         <div class="timeline-skills">
-                            <span class="timeline-skill">Vue.js</span>
-                            <span class="timeline-skill">TypeScript</span>
-                            <span class="timeline-skill">Node.js</span>
-                            <span class="timeline-skill">Docker</span>
+                            <span class="timeline-skill">+10 points</span>
+                            <span class="timeline-skill">Tâche terminée</span>
+                            <span class="timeline-skill">Progression</span>
                         </div>
                         <div class="timeline-achievements">
-                            <div class="timeline-achievement">Led team of 5 developers</div>
-                            <div class="timeline-achievement">Improved app performance by 60%</div>
-                            <div class="timeline-achievement">Implemented design system used across 8 products</div>
+                            <div class="timeline-achievement">Suivez votre score total sur votre profil</div>
+                            <div class="timeline-achievement">Débloquez des badges en progressant</div>
                         </div>
                     </div>
                 </div>
 
-                <div class="timeline-item" data-category="education">
-                    <div class="timeline-node">🏆</div>
+                <div class="timeline-item">
+                    <div class="timeline-node">🏅</div>
                     <div class="timeline-content">
-                        <div class="timeline-year">2024</div>
-                        <h3 class="timeline-title">AWS Solutions Architect</h3>
-                        <div class="timeline-company">Amazon Web Services</div>
+                        <div class="timeline-year">Badge Débutant</div>
+                        <h3 class="timeline-title">Premier Pas vers la Réussite</h3>
+                        <div class="timeline-company">5 tâches terminées</div>
                         <p class="timeline-description">
-                            Earned AWS Solutions Architect certification to deepen my understanding of cloud infrastructure 
-                            and scalable application deployment strategies.
+                            Débloquez ce badge après avoir terminé 5 tâches. C'est le début de votre parcours vers la réussite académique ! Ce badge marque votre engagement et votre détermination à vous organiser efficacement.
                         </p>
                         <div class="timeline-skills">
-                            <span class="timeline-skill">AWS</span>
-                            <span class="timeline-skill">Cloud Architecture</span>
-                            <span class="timeline-skill">DevOps</span>
-                            <span class="timeline-skill">Microservices</span>
+                            <span class="timeline-skill">5 tâches</span>
+                            <span class="timeline-skill">Débutant</span>
+                            <span class="timeline-skill">Premier pas</span>
                         </div>
                         <div class="timeline-achievements">
-                            <div class="timeline-achievement">Passed exam with 95% score</div>
-                            <div class="timeline-achievement">Migrated 3 legacy systems to cloud</div>
-                            <div class="timeline-achievement">Reduced infrastructure costs by 45%</div>
+                            <div class="timeline-achievement">Badge de départ pour tous les nouveaux utilisateurs</div>
+                            <div class="timeline-achievement">Motivation pour continuer votre parcours</div>
                         </div>
                     </div>
                 </div>
 
-                <div class="timeline-item" data-category="work">
-                    <div class="timeline-node">🎯</div>
+                <div class="timeline-item">
+                    <div class="timeline-node">🔥</div>
                     <div class="timeline-content">
-                        <div class="timeline-year">2024 - Present</div>
-                        <h3 class="timeline-title">Freelance Full-Stack Developer</h3>
-                        <div class="timeline-company">Independent</div>
+                        <div class="timeline-year">Badge Motivé</div>
+                        <h3 class="timeline-title">Sur la Voie de l'Excellence</h3>
+                        <div class="timeline-company">20 tâches terminées</div>
                         <p class="timeline-description">
-                            Launched my freelance career to work on diverse, challenging projects while building lasting 
-                            client relationships. Specializing in modern web applications and digital experiences.
+                            Atteignez 20 tâches terminées pour obtenir ce badge. Vous êtes sur la bonne voie pour devenir un étudiant exemplaire ! Votre persévérance et votre régularité commencent à porter leurs fruits.
                         </p>
                         <div class="timeline-skills">
-                            <span class="timeline-skill">Full-Stack</span>
-                            <span class="timeline-skill">Client Relations</span>
-                            <span class="timeline-skill">Project Management</span>
-                            <span class="timeline-skill">Business Strategy</span>
+                            <span class="timeline-skill">20 tâches</span>
+                            <span class="timeline-skill">Motivé</span>
+                            <span class="timeline-skill">Détermination</span>
                         </div>
                         <div class="timeline-achievements">
-                            <div class="timeline-achievement">50+ satisfied clients</div>
-                            <div class="timeline-achievement">100% project completion rate</div>
-                            <div class="timeline-achievement">Building scalable startup MVPs</div>
+                            <div class="timeline-achievement">Reconnaissance de votre engagement constant</div>
+                            <div class="timeline-achievement">Vous développez de bonnes habitudes d'organisation</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-node">👑</div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">Badge Expert</div>
+                        <h3 class="timeline-title">Maître de l'Organisation</h3>
+                        <div class="timeline-company">50 tâches terminées</div>
+                        <p class="timeline-description">
+                            Le badge ultime ! Terminez 50 tâches pour devenir un Expert de l'organisation. Félicitations pour votre persévérance ! Vous avez démontré une maîtrise exceptionnelle de la gestion de votre temps et de vos priorités.
+                        </p>
+                        <div class="timeline-skills">
+                            <span class="timeline-skill">50 tâches</span>
+                            <span class="timeline-skill">Expert</span>
+                            <span class="timeline-skill">Excellence</span>
+                        </div>
+                        <div class="timeline-achievements">
+                            <div class="timeline-achievement">Le niveau le plus élevé de maîtrise</div>
+                            <div class="timeline-achievement">Vous êtes un modèle d'organisation pour les autres</div>
                         </div>
                     </div>
                 </div>
@@ -368,103 +446,44 @@ Free HTML CSS Template
         </div>
     </section>
 
-    <section id="portfolio" class="fade-in">
+    <section id="get-started" class="fade-in">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">Featured Work</h2>
-                <p class="section-subtitle">A showcase of projects that demonstrate creativity and technical excellence</p>
-            </div>
-
-            <div class="portfolio-grid">
-                <div class="portfolio-card">
-                    <div class="portfolio-image ecommerce"></div>
-                    <div class="portfolio-content">
-                        <h3 class="portfolio-title">E-Commerce Platform</h3>
-                        <p class="portfolio-description">A comprehensive e-commerce solution featuring modern design, seamless checkout process, and advanced analytics dashboard.</p>
-                        <div class="portfolio-tags">
-                            <span class="tag">React</span>
-                            <span class="tag">Node.js</span>
-                            <span class="tag">MongoDB</span>
-                            <span class="tag">Stripe</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="portfolio-card">
-                    <div class="portfolio-image analytics"></div>
-                    <div class="portfolio-content">
-                        <h3 class="portfolio-title">Analytics Dashboard</h3>
-                        <p class="portfolio-description">Interactive data visualization dashboard with real-time updates, custom charts, and advanced filtering capabilities.</p>
-                        <div class="portfolio-tags">
-                            <span class="tag">Vue.js</span>
-                            <span class="tag">D3.js</span>
-                            <span class="tag">Python</span>
-                            <span class="tag">PostgreSQL</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="portfolio-card">
-                    <div class="portfolio-image music"></div>
-                    <div class="portfolio-content">
-                        <h3 class="portfolio-title">Music Streaming App</h3>
-                        <p class="portfolio-description">Mobile-first music streaming application with beautiful animations, offline playback, and social features.</p>
-                        <div class="portfolio-tags">
-                            <span class="tag">React Native</span>
-                            <span class="tag">Redux</span>
-                            <span class="tag">AWS</span>
-                            <span class="tag">WebRTC</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="fade-in">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Let's Create Together</h2>
-                <p class="section-subtitle">Ready to bring your ideas to life? Let's start a conversation</p>
+                <h2 class="section-title">Commencez Dès Maintenant</h2>
+                <p class="section-subtitle">Rejoignez StudyMate+ et transformez votre organisation académique</p>
             </div>
 
             <div class="contact-content">
                 <div class="contact-info">
-                    <h3>Get In Touch</h3>
-                    <p>I'm always excited to work on new projects and collaborate with amazing people. Whether you have a specific project in mind or just want to explore possibilities, I'd love to hear from you.</p>
+                    <h3>Pourquoi StudyMate+ ?</h3>
+                    <p>StudyMate+ est conçu spécialement pour les étudiants qui veulent optimiser leur organisation et maximiser leur réussite académique. Avec une interface intuitive et un système de gamification motivant, organisez-vous n'a jamais été aussi simple et amusant.</p>
                     
                     <div class="contact-details">
-                        <h4>💼 Available for:</h4>
+                        <h4>✨ Fonctionnalités clés :</h4>
                         <ul>
-                            <li>Freelance Projects</li>
-                            <li>Full-time Opportunities</li>
-                            <li>Consulting & Code Reviews</li>
-                            <li>Speaking & Workshops</li>
+                            <li>Gestion complète des tâches par catégorie</li>
+                            <li>Système de points et badges</li>
+                            <li>Statistiques détaillées de progression</li>
+                            <li>Mode sombre pour étudier confortablement</li>
+                            <li>Interface responsive (mobile, tablette, PC)</li>
                         </ul>
                     </div>
 
                     <div class="contact-details">
-                        <h4>📍 Based in:</h4>
-                        <p>San Francisco, CA (Open to Remote)</p>
+                        <h4>🎯 Public cible :</h4>
+                        <p>Étudiants universitaires (Licence / Master)</p>
                     </div>
                 </div>
 
                 <div class="contact-form-container">
-                    <form class="contact-form">
-                        <div class="form-group">
-                            <input type="text" class="form-input" placeholder="Your Name" required>
+                    <div style="text-align: center; padding: 2rem;">
+                        <h3 style="margin-bottom: 2rem; color: var(--text-primary);">Prêt à commencer ?</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Créez votre compte gratuitement et commencez à organiser vos études dès aujourd'hui.</p>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <a href="register.html" class="cta-primary" style="text-align: center; display: block;">Créer un compte</a>
+                            <a href="login.html" class="cta-secondary" style="text-align: center; display: block;">Se connecter</a>
                         </div>
-                        <div class="form-group">
-                            <input type="email" class="form-input" placeholder="Your Email" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="text" class="form-input" placeholder="Project Type" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea class="form-textarea" rows="5" placeholder="Tell me about your project..." required></textarea>
-                        </div>
-                        <button type="submit" class="submit-btn">Send Message</button>
-                    </form>
+                    </div>
                 </div>
             </div>
         </div>
@@ -473,30 +492,141 @@ Free HTML CSS Template
     <footer>
         <div class="footer-bottom">
             <p class="footer-copyright">
-                © 2025 Titan Folio. All rights reserved.
+                © 2025 StudyMate+. Tous droits réservés.
             </p>
             <div class="footer-credits">
-                <a href="https://www.tooplate.com" target="_blank" rel="noopener noreferrer" class="footer-credit-link tooplate">
-                    <span class="footer-credit-icon">🎨</span>
-                    <span>Design by Tooplate</span>
-                </a>
-                <div class="footer-divider"></div>
-                <a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer" class="footer-credit-link">
-                    <span class="footer-credit-icon">📝</span>
-                    <span>Google Fonts</span>
-                </a>
-                <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer" class="footer-credit-link">
-                    <span class="footer-credit-icon">📸</span>
-                    <span>Unsplash</span>
-                </a>
-                <a href="https://cdnjs.com" target="_blank" rel="noopener noreferrer" class="footer-credit-link">
-                    <span class="footer-credit-icon">⚡</span>
-                    <span>CDNJS</span>
-                </a>
+                <p style="color: var(--text-tertiary); font-size: 0.9rem;">Application d'organisation étudiante - Framework et technologies de développement</p>
             </div>
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="tooplate-titan-script.js"></script>
+    <script src="js/translations.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/notifications.js"></script>
+    <script>
+        // Fonction pour basculer le menu de langue
+        function toggleLanguageMenu() {
+            const menu = document.getElementById('languageMenu');
+            const mobileMenu = document.getElementById('mobileLanguageMenu');
+            if (menu) menu.classList.toggle('active');
+            if (mobileMenu) mobileMenu.style.display = mobileMenu.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        // Fermer le menu de langue en cliquant ailleurs
+        document.addEventListener('click', function(event) {
+            const languageBtn = document.getElementById('languageBtn');
+            const languageMenu = document.getElementById('languageMenu');
+            if (languageMenu && languageBtn && !languageBtn.contains(event.target) && !languageMenu.contains(event.target)) {
+                languageMenu.classList.remove('active');
+            }
+        });
+        
+        // Mettre à jour l'affichage de la langue actuelle
+        function updateLanguageDisplay() {
+            const lang = localStorage.getItem('language') || 'fr';
+            const langNames = { fr: 'FR', en: 'EN', ar: 'AR' };
+            const currentLangEl = document.getElementById('currentLang');
+            const mobileCurrentLangEl = document.getElementById('mobileCurrentLang');
+            if (currentLangEl) currentLangEl.textContent = langNames[lang];
+            if (mobileCurrentLangEl) mobileCurrentLangEl.textContent = langNames[lang];
+            
+            // Mettre à jour les options actives
+            document.querySelectorAll('.language-option').forEach(option => {
+                option.classList.remove('active');
+                if (option.getAttribute('data-lang') === lang) {
+                    option.classList.add('active');
+                }
+            });
+        }
+        
+        // Surcharger setLanguage pour inclure la mise à jour de l'affichage
+        const originalSetLanguage = window.setLanguage;
+        window.setLanguage = function(lang) {
+            if (originalSetLanguage) {
+                originalSetLanguage(lang);
+            }
+            updateLanguageDisplay();
+            const menu = document.getElementById('languageMenu');
+            const mobileMenu = document.getElementById('mobileLanguageMenu');
+            if (menu) menu.classList.remove('active');
+            if (mobileMenu) mobileMenu.style.display = 'none';
+        };
+        
+        // Initialiser l'affichage de la langue
+        document.addEventListener('DOMContentLoaded', function() {
+            updateLanguageDisplay();
+        });
+    </script>
+    <script>
+        // Vérifier si l'utilisateur est connecté et adapter l'affichage
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            if (currentUser) {
+                // Utilisateur connecté
+                document.getElementById('heroMessage').textContent = `Bienvenue ${currentUser.name} ! Organisez vos études efficacement.`;
+                document.getElementById('btnRegister').style.display = 'none';
+                document.getElementById('btnLogin').style.display = 'none';
+                document.getElementById('userStats').style.display = 'flex';
+                
+                // Afficher les liens pour utilisateur connecté
+                document.getElementById('navTasks').style.display = 'inline-block';
+                document.getElementById('navProfile').style.display = 'inline-block';
+                document.getElementById('navLogout').style.display = 'inline-block';
+                document.getElementById('navRegister').style.display = 'none';
+                document.getElementById('navLogin').style.display = 'none';
+                
+                // Mobile nav
+                document.getElementById('mobileNavTasks').style.display = 'block';
+                document.getElementById('mobileNavProfile').style.display = 'block';
+                document.getElementById('mobileNavLogout').style.display = 'block';
+                document.getElementById('mobileNavRegister').style.display = 'none';
+                document.getElementById('mobileNavLogin').style.display = 'none';
+                
+                // Charger les statistiques
+                loadUserStats();
+            } else {
+                // Utilisateur non connecté
+                document.getElementById('navTasks').style.display = 'none';
+                document.getElementById('navProfile').style.display = 'none';
+                document.getElementById('navLogout').style.display = 'none';
+                document.getElementById('navRegister').style.display = 'inline-block';
+                document.getElementById('navLogin').style.display = 'inline-block';
+                
+                // Mobile nav
+                document.getElementById('mobileNavTasks').style.display = 'none';
+                document.getElementById('mobileNavProfile').style.display = 'none';
+                document.getElementById('mobileNavLogout').style.display = 'none';
+                document.getElementById('mobileNavRegister').style.display = 'block';
+                document.getElementById('mobileNavLogin').style.display = 'block';
+            }
+        });
+        
+        function loadUserStats() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) return;
+            
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.email === currentUser.email);
+            
+            if (user && user.tasks) {
+                const totalTasks = user.tasks.length;
+                const completedTasks = user.tasks.filter(t => t.completed).length;
+                const points = user.points || 0;
+                
+                document.getElementById('statTasks').textContent = totalTasks;
+                document.getElementById('statCompleted').textContent = completedTasks;
+                document.getElementById('statPoints').textContent = points;
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    </script>
 </body>
 </html>
